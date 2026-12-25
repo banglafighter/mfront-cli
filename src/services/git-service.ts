@@ -72,8 +72,15 @@ export function syncCheckout(root: string, checkout: Checkout): void {
     if (git("remote", "get-url", "origin") !== url || git("branch", "--show-current") !== branch) {
         throw new Error("Unexpected origin or branch in " + directory)
     }
-    if (git("status", "--porcelain")) {
-        throw new Error("Uncommitted changes in " + directory)
+    function checkConflicts(): void {
+        if (git("ls-files", "--unmerged")) {
+            throw new Error("Unresolved conflicts in " + directory + ". Check git status and git stash list before retrying.")
+        }
     }
-    execFileSync("git", ["pull", "--ff-only", "origin", branch], {cwd: directory, stdio: "inherit"})
+
+    checkConflicts()
+    const options = git("status", "--porcelain") ? ["--rebase", "--autostash"] : ["--ff-only"]
+    execFileSync("git", ["pull", ...options, "origin", branch], {cwd: directory, stdio: "inherit"})
+    // Git can exit successfully even when reapplying its autostash conflicts.
+    checkConflicts()
 }

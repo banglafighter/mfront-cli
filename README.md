@@ -111,8 +111,13 @@ paths are relative to the selected manifest's directory.
 2. Run `startScript` commands in the manifest directory.
 3. In each active group, run `module.script` in each `dir/sourceDir.name`.
    Then clone or update each repository under `dir` and run `clone.script`
-   inside that checkout. Existing checkouts must have the expected origin,
-   branch and a clean working tree. Updates are fast-forward only.
+   inside that checkout. Existing checkouts must have the expected origin
+   and branch. Clean checkouts use a fast-forward-only pull. With local
+   changes, setup runs `git pull --rebase --autostash origin <branch>`.
+   Git temporarily shelves tracked changes and reapplies them after the pull.
+   Staged edits can return unstaged. Untracked files remain in place and may
+   block a pull. On conflicts, setup stops before running repository scripts.
+   Inspect `git status` and `git stash list` before resolving and retrying.
 4. Run `endScript` in the manifest directory after all groups succeed.
 
 A failure stops later operations. Earlier changes remain in place.
