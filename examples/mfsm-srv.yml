@@ -1,0 +1,27 @@
+# Preview from this examples directory with mfcli setup -e srv --dry-run
+# Copy this file to your server project root and configure GitHub SSH access before setup.
+# Paths and scripts are relative to the directory containing the manifest.
+# Only run setup on a manifest you have reviewed and trust.
+name: mFront Development Project
+startScript: []
+dependencies:
+  # Set active when these local modules exist beside the manifest under application/.
+  - name: Application
+    dir: application
+    status: inactive
+    module:
+      script:
+        - pnpm install
+      sourceDir:
+        - name: bismillah
+        - name: engine-bridge
+
+  - name: MFront
+    dir: mfront-dependency
+    status: active
+    clone:
+      branch: v2-engine
+      repo:
+        - url: git@github.com:banglafighter/mfront-config.git
+        - url: git@github.com:banglafighter/mfront-cli.git
+endScript: []

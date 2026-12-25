@@ -35,3 +35,23 @@ test("both version flags print the package version and exit successfully", () =>
         assert.equal(output.trim(), pkg.version)
     }
 })
+
+test("environment flags select the named manifest without falling back", async () => {
+    for (const flag of ["-e", "--environment"]) {
+        const args = ["setup", flag, "missing-test_env", "--dry-run"]
+        await assert.rejects(createCLI().parseAsync(args, { from: "user" }), error => {
+            assert.equal(error.code, "ENOENT")
+            assert.ok(error.path.endsWith("mfsm-missing-test_env.yml"))
+            return true
+        })
+    }
+})
+
+test("reject path traversal and ambiguous manifest selection", async () => {
+    for (const args of [["-e", "../srv"], ["-e", "srv", "-c", "custom.yml"], ["--config", "custom.yml", "--environment", "srv"]]) {
+        const cli = createCLI()
+        const setup = cli.commands.find(command => command.name() === "setup")
+        setup.exitOverride().configureOutput({ writeErr: () => {} })
+        await assert.rejects(cli.parseAsync(["setup", ...args, "--dry-run"], { from: "user" }), /invalid|cannot be used/i)
+    }
+})

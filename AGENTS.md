@@ -23,6 +23,10 @@ The npm package is `mfront-cli`. The installed command is `mfcli`. Use
   manifest first. From that project, preview with `mfcli setup --dry-run` or
   `mfcli setup --config <file> --dry-run`. The manifest's directory determines
   all working directories. Never assume the example is the user's target.
+- For an environment, preview with `mfcli setup -e srv --dry-run` to select
+  `mfsm-srv.yml` in the current directory. Use the requested environment
+  consistently. Do not combine `-e` with `--config` or silently fall back
+  to the default manifest if the environment file is missing.
 - Describe planned scripts, working directories and Git operations before
   applying changes. A preview request authorizes no real setup. Run
   `mfcli setup` without the preview flag only when the user authorizes the

@@ -73,6 +73,21 @@ example directly without `--dry-run` would target the examples directory.
 mfcli setup --dry-run
 ```
 
+### Select an environment
+
+| Command | Manifest in the current directory |
+| --- | --- |
+| `mfcli setup --dry-run` | `mfsm.yml` |
+| `mfcli setup -e srv --dry-run` | `mfsm-srv.yml` |
+| `mfcli setup --environment staging --dry-run` | `mfsm-staging.yml` |
+
+Each environment file is a complete manifest. A missing file stops setup.
+Use either `-e` or `-c`. For a server, put SSH URLs such as
+`git@github.com:banglafighter/mfront-config.git` in `mfsm-srv.yml`.
+After reviewing the server preview, run `mfcli setup -e srv` on the server.
+Existing checkouts must already use the matching origin URL. Selecting
+an environment does not rewrite Git remotes or configure SSH credentials.
+
 For a different manifest, pass `--config` or `-c` with its path. Without
 a global installation, the following command also works from the target root.
 
