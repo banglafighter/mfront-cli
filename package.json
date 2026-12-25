@@ -1,0 +1,41 @@
+{
+  "name": "mfront-cli",
+  "version": "0.0.1",
+  "description": "Command-line tools for MFront development and automation",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Bangla Fighter",
+    "url": "https://banglafighter.org"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "mfcli": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "js-yaml": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "catalog:",
+    "mfront-config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
