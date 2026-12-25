@@ -4,12 +4,117 @@ Command-line tools for MFront development and automation.
 
 Run `mfcli --help` to list available commands. Use `mfcli <command> --help` for command-specific options.
 
-## Project setup
+## Run from the source checkout
 
-Use `mfcli setup --dry-run` to preview a trusted project's `mfsm.yml`. Use
-`mfcli setup --config path/to/mfsm.yml` to apply it. Paths are relative to the
-manifest directory. Setup can run shell commands and clone or update repositories.
-Review the manifest before applying it.
+Use PowerShell with Node.js 24 or later and pnpm 12.4.2. Git is required for
+repository operations. The package name is `mfront-cli` and its executable is
+`mfcli`. Only `setup` is currently implemented.
+
+### Install workspace dependencies
+
+From the workspace root, check that `mfront-dependency/mfront-config` is
+present alongside `mfront-dependency/mfront-cli`. The root `.pnpmfile.mjs`
+loads its `catalog.mjs` before installation. A fresh checkout of the CLI alone
+cannot resolve `workspace:*` and `catalog:` dependencies.
+
+```powershell
+Set-Location D:\v2-dev\mfront-dev
+node --version
+pnpm --version
+pnpm install
+```
+
+### Preview the bundled example
+
+If dependencies are already installed, start here. No build or global install
+is needed. Use the CLI package directory because the workspace root's
+`pnpm start` targets Bismillah.
+
+```powershell
+Set-Location D:\v2-dev\mfront-dev\mfront-dependency\mfront-cli
+node src/index.ts --help
+node src/index.ts setup --help
+node src/index.ts setup --config examples/mfsm.yml --dry-run
+```
+
+Expect a preview of two Git checkouts for `mfront-config` and `mfront-cli`.
+The local Application group is inactive in the example. The preview reads
+the manifest and inspects directories without running scripts or Git. It
+does not verify remote access, branch availability or a clean working tree.
+
+## Install the mfcli command for use across projects
+
+To run `mfcli` from any project, package the local checkout and install its
+tarball globally. This works without publishing to a registry. Run these
+commands in the CLI package directory after installing workspace dependencies.
+
+```powershell
+pnpm pack
+npm install --global .\mfront-cli-0.0.1.tgz
+Get-Command mfcli
+mfcli --help
+```
+
+The `prepack` script builds `dist/index.js`. Use the filename printed by
+`pnpm pack` if the version changes. A global install is a snapshot. Repeat
+both steps after updates, or run from source during development. If PowerShell
+cannot find `mfcli`, check that the directory printed by `npm prefix -g` is
+on your Windows PATH and reopen the terminal. Remove the global installation
+with `npm uninstall --global mfront-cli`.
+
+## Set up a project
+
+Start in the target project's root. Review [examples/mfsm.yml](examples/mfsm.yml)
+and adapt a copy as `mfsm.yml` there. Replace the example URLs, branches,
+directories and scripts with the ones for that project. Running the bundled
+example directly without `--dry-run` would target the examples directory.
+
+```powershell
+mfcli setup --dry-run
+```
+
+For a different manifest, pass `--config` or `-c` with its path. Without
+a global installation, the following command also works from the target root.
+
+```powershell
+node D:\v2-dev\mfront-dev\mfront-dependency\mfront-cli\src\index.ts setup -c .\mfsm.yml --dry-run
+```
+
+**Apply only a trusted manifest.** Setup executes shell commands with your
+user permissions. After reviewing the preview, use the same command without
+`--dry-run` to apply it.
+
+```powershell
+mfcli setup
+```
+
+The default file is `mfsm.yml` in the current working directory. All setup
+paths are relative to the selected manifest's directory.
+
+1. Validate active targets. Local modules must already exist. Omitted group
+   status defaults to `active`. Set `status: inactive` to skip a group.
+2. Run `startScript` commands in the manifest directory.
+3. In each active group, run `module.script` in each `dir/sourceDir.name`.
+   Then clone or update each repository under `dir` and run `clone.script`
+   inside that checkout. Existing checkouts must have the expected origin,
+   branch and a clean working tree. Updates are fast-forward only.
+4. Run `endScript` in the manifest directory after all groups succeed.
+
+A failure stops later operations. Earlier changes remain in place.
+
+## Development checks
+
+Run from the CLI package directory.
+
+```powershell
+pnpm typecheck
+pnpm test
+pnpm build
+node dist/index.js --help
+```
+
+The build writes `dist/`. For a read-only build configuration check, use
+`pnpm exec tsc -p tsconfig.build.json --noEmit` instead.
 
 ## Adding commands
 

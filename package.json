@@ -22,6 +22,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "install:cli": "pnpm run build && npm link --ignore-scripts --no-audit --no-fund",
     "start": "node src/index.ts",
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",

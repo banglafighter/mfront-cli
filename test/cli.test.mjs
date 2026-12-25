@@ -23,3 +23,15 @@ test("dispatch a setup preview without sharing state across CLI instances", asyn
     assert.equal(log.mock.calls[0].arguments[0], "Preview:")
     assert.equal(createCLI().commands.find(command => command.name() === "setup").opts().dryRun, undefined)
 })
+
+test("both version flags print the package version and exit successfully", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
+    for (const flag of ["--version", "-V"]) {
+        let output = ""
+        const cli = createCLI().exitOverride().configureOutput({
+            writeOut: text => { output += text }
+        })
+        assert.throws(() => cli.parse([flag], { from: "user" }), { code: "commander.version", exitCode: 0 })
+        assert.equal(output.trim(), pkg.version)
+    }
+})
