@@ -17,6 +17,7 @@
   },
   "files": [
     "dist",
+    "templates/starter",
     "examples",
     "README.md",
     "LICENSE"
@@ -27,7 +28,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"test/*.test.mjs\"",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "create": "node src/index.ts create"
   },
   "dependencies": {
     "commander": "^14.0.3",

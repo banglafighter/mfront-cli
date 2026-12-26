@@ -1,0 +1,5 @@
+packages:
+  - application/*/ui
+  - dependency/*/ui
+  - mfront-dependency/*
+  - mweb-dependency/*/ui

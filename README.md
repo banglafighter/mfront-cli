@@ -4,11 +4,29 @@ Command-line tools for MFront development and automation.
 
 Run `mfcli --help` to list available commands. Use `mfcli <command> --help` for command-specific options.
 
+## Create an application
+
+For now, use `mfcli create my-app --skip-install` to review the starter. The full installation below requires compatible `next` releases of `mfront` and `mfront-ui`.
+
+```sh
+mfcli create my-app
+cd my-app
+pnpm start
+```
+
+Use Node 24+ and pnpm 12.4.2. Add `--skip-install` to review files before installation.
+
+### Edit the starter
+
+The folder `templates/starter/` is copied directly. Edit the files there to change future projects. The CLI sets the root package name and renames `gitignore` to `.gitignore`. Keep the template free of secrets, build output and installed dependencies. Test changes with `node src/index.ts create demo --skip-install`.
+
+The template imports `mfront-config/catalog.mjs` from the installed root dependency. See [clean install steps](templates/starter/README.md) for fresh clones.
+
 ## Run from the source checkout
 
 Use PowerShell with Node.js 24 or later and pnpm 12.4.2. Git is required for
 repository operations. The package name is `mfront-cli` and its executable is
-`mfcli`. Only `setup` is currently implemented.
+`mfcli`. Use `create` for new applications and `setup` for existing manifests.
 
 ### Install workspace dependencies
 
