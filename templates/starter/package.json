@@ -1,0 +1,18 @@
+{
+  "name": "my-app",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "pnpm --dir application/starter/ui start",
+    "build": "pnpm --dir application/starter/ui build",
+    "typecheck": "pnpm --dir application/starter/ui typecheck"
+  },
+  "devDependencies": {
+    "mfront-config": "0.0.1"
+  }
+}
